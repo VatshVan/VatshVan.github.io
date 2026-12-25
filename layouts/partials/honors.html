@@ -1,0 +1,5 @@
+<ul class="honors">
+  {{ range site.Data.site_content.honors }}
+  <li><strong>{{ .title }}</strong><span>{{ .detail }}</span></li>
+  {{ end }}
+</ul>

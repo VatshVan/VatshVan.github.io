@@ -1,0 +1,9 @@
+{{/* All projects, newest first by when they finished; if two finished together,
+     the one that started later comes first. */}}
+{{- $list := slice -}}
+{{- range (site.GetPage "/project").RegularPages -}}
+  {{- $end := cond (isset .Params "date_end") (time .Params.date_end) .Date -}}
+  {{- $list = $list | append (dict "page" . "key" (printf "%s %s %s" ($end.Format "2006-01") (.Date.Format "2006-01") (cond (in .Params.tags "Finance") "a" "b"))) -}}
+{{- end -}}
+{{- $out := slice -}}{{- range sort $list "key" "desc" -}}{{- $out = $out | append .page -}}{{- end -}}
+{{- return $out -}}

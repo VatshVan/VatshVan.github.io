@@ -1,50 +1,54 @@
 {{ define "main" }}
-{{ $img := .Resources.GetMatch "featured.*" }}
-{{ if not $img }}{{ $img = .Resources.GetMatch "images.*" }}{{ end }}
-{{ if not $img }}{{ with .Params.image }}{{ $img = $.Resources.GetMatch .filename }}{{ end }}{{ end }}
-
-<article class="single-page">
-  <div class="single-header">
-    <a href="{{ .Parent.RelPermalink }}" class="back-link">
-      &larr; BACK TO {{ upper .Parent.Title }}
-    </a>
-    <h1 class="single-title">{{ .Title }}</h1>
-    <div class="single-meta">
-      {{ if .Date }}
-        <span class="mono-date">&bull; {{ .Date.Format "Jan 2006" }}{{ with .Params.date_end }} &ndash; {{ if eq . "present" }}Present{{ else }}{{ (time .).Format "Jan 2006" }}{{ end }}{{ end }}</span>
-      {{ end }}
-      {{ with .Params.organization }}
-        <span class="org-pill">{{ . }}</span>
-      {{ end }}
-      {{ with .Params.location }}
-        <span class="spec-label" style="align-self: center;">// {{ . }}</span>
-      {{ end }}
+{{ $role := path.Base .File.Dir }}
+{{ $drive := and (eq .Section "experience") (eq $role "sedrica") }}
+{{ $quant := and (eq .Section "experience") (eq $role "worldquant") }}
+<article class="wrap page">
+  <header class="page-head split">
+    <div>
+      <p class="back"><a href="{{ .Parent.RelPermalink }}">Back to {{ lower .Parent.Title }}</a></p>
+      <h1>{{ .Title }}</h1>
+      <p class="page-meta">{{ with .Params.organization | default .Params.publication }}{{ . }}<br>{{ end }}{{ partial "dates.html" . }}</p>
+      <p class="page-intro">{{ .Params.summary }}</p>
+      {{ partial "tags.html" . }}
     </div>
-    {{ if .Params.tags }}
-      <div class="tag-row" style="margin-top: 1rem;">
-        {{ range .Params.tags }}
-          <span class="tag">#{{ . }}</span>
-        {{ end }}
-      </div>
+    <figure>
+      {{ if eq .Section "experience" }}{{ partial "role-media.html" . }}
+      {{ if $quant }}<figcaption>The research loop: an AI model proposes ideas, each one is backtested, and the results shape the next round.</figcaption>{{ else }}<figcaption>A busy stretch of campus road, drawn from the buggy's LiDAR recording. The white strip is the path it planned.</figcaption>{{ end }}
+      {{ else if eq .Section "publications" }}<canvas class="art role-image" data-art="derivatives-math" aria-hidden="true"></canvas><figcaption>The shape of an option's value as the price of the stock and the time left change.</figcaption>
+      {{ else }}{{ partial "art.html" (dict "page" . "class" "role-image") }}<figcaption>An illustration of the idea, not real results.</figcaption>{{ end }}
+    </figure>
+  </header>
+  {{ if $quant }}
+  <section class="block">
+    <h2>Why blending works</h2>
+    <p class="page-intro">One weak signal is mostly noise. Blend many that disagree with each other and the noise cancels while the edge stays, which is why keeping overlap low mattered. Try it.</p>
+    {{ partial "signals.html" . }}
+  </section>
+  {{ end }}
+  <div class="prose">
+    {{/* Content files start at ###; the page title is the h1, so show those as h2. */}}
+    {{ partial "prose.html" (dict "page" . "h" "h2") }}
+    {{ if or .Params.url_ssrn .Params.url_pdf }}
+    <p class="actions">
+      {{ with .Params.url_ssrn }}<a class="button button-primary" href="{{ . }}">Read on SSRN</a>{{ end }}
+      {{ with .Params.url_pdf }}<a class="button" href="{{ . }}">Open the PDF</a>{{ end }}
+    </p>
     {{ end }}
   </div>
-
-  {{ if $img }}
-    <div class="single-image" style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 3rem; overflow: hidden; aspect-ratio: 16/7;">
-      <img src="{{ $img.RelPermalink }}" alt="{{ $.Title }}" style="width: 100%; height: 100%; object-fit: cover;">
-    </div>
-  {{ end }}
-
-  <div class="single-content">
-    {{ .Content }}
-  </div>
-
-  {{ if .Params.url_pdf }}
-    <div style="margin-top: 4rem; text-align: center;">
-      <a href="{{ .Params.url_pdf }}" target="_blank" rel="noopener" class="button button-primary">
-        <span>DOWNLOAD DOCUMENTATION (PDF)</span>
-      </a>
-    </div>
-  {{ end }}
+  {{ if $drive }}{{ partial "drive.html" . }}{{ end }}
 </article>
+{{ end }}
+{{ define "scripts" }}
+<script src="{{ "js/art.js" | relURL }}" defer></script>
+{{ if eq .RelPermalink ("experience/worldquant/" | relURL) }}<script src="{{ "js/signals.js" | relURL }}" defer></script>{{ end }}
+{{ if eq .RelPermalink ("experience/sedrica/" | relURL) }}
+<script src="{{ "js/planner.js" | relURL }}" defer></script><script src="{{ "js/scene.js" | relURL }}" defer></script>
+<script>
+  (function () {
+    const film = document.getElementById("film");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    new IntersectionObserver(e => { if (e[0].isIntersecting) film.play().catch(() => {}); else film.pause(); }, { threshold: 0.4 }).observe(film);
+  })();
+</script>
+{{ end }}
 {{ end }}

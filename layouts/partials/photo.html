@@ -1,0 +1,9 @@
+{{- $img := .image -}}
+{{- $set := slice -}}
+{{- range slice 480 800 1200 1800 2100 -}}
+  {{- if le . $img.Width -}}{{- $r := $img.Resize (printf "%dx webp q82" .) -}}{{- $set = $set | append (printf "%s %dw" $r.RelPermalink .) -}}{{- end -}}
+{{- end -}}
+<figure class="photo{{ if lt $img.Width 1500 }} photo-half{{ end }}">
+  <img src="{{ $img.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "95vw" }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+  {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

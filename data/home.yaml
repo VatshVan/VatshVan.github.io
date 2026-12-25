@@ -1,0 +1,25 @@
+# Homepage choices that the admin console does not manage.
+
+# Key projects, in the order they appear. "page" is the folder name in
+# content/project/, "result" is the one line shown in large type.
+key_projects:
+  - page: advisor-transition
+    result: "99.6% match with official US tax figures"
+  - page: ai-paralegal
+    result: "500 legal queries answered with zero AI calls"
+  - page: cosmic-detective
+    result: "AI agents reading NASA satellite data"
+  - page: lexai
+    result: "Top 10 at IIT Bombay, Anthropic Claude Hackathon"
+  - page: spatial-hyper-mpc
+    result: "Up to 3 times less wobble than a tuned PID"
+  - page: inverse-elasticity-pinn
+    result: "Full stiffness map from 8 measurements"
+
+# Filter buttons on the projects page. A project appears under a button
+# when the same words are in its tags.
+project_categories:
+  - "Robotics & control"
+  - "AI & software"
+  - "Machine learning"
+  - "Finance"

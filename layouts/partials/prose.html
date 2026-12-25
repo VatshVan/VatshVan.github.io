@@ -1,0 +1,4 @@
+{{/* Page text. "**Name:** detail" list items become a small heading with the detail
+     below it. Context: page, h (heading tag to use for ### headings). */}}
+{{- $h := .h -}}
+{{- .page.Content | replaceRE `<(/?)h3` (printf "<${1}%s" $h) | replaceRE `(?s)<li><strong>([^<]*):</strong>\s*(.*?)</li>` `<li><strong>$1</strong><span class="body">$2</span></li>` | safeHTML -}}

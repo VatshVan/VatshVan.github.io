@@ -1,90 +1,75 @@
-{{ $app := site.Data.site_content.appearance }}
-{{ $fontPair := $app.font_pair | default "fraunces_space" }}
-{{ $accentTheme := $app.accent_theme | default "pitch_black" }}
-{{ $gridStyle := $app.grid_style | default "coordinate" }}
+{{- $tool := in (slice "cmd" "console") .Type -}}
+{{- $math := or (in .RawContent "$$") (in .RawContent `\(`) -}}
+{{- $title := cond .IsHome "Vatsh Van | Autonomous vehicles, AI and quant research, IIT Bombay" (printf "%s | Vatsh Van" .Title) -}}
+{{- $desc := .Description | default .Params.summary | default site.Params.description | plainify -}}
+{{- $image := "og-image.jpg" | absURL -}}
 <!DOCTYPE html>
-<html lang="en" data-font="{{ $fontPair }}" data-theme="{{ $accentTheme }}" data-grid="{{ $gridStyle }}">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#000000">
-    <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}{{ end }}</title>
-    {{ if .Description }}<meta name="description" content="{{ .Description }}">{{ end }}
+    <meta name="theme-color" content="#0c0620">
+    <title>{{ $title }}</title>
+    <meta name="description" content="{{ $desc }}">
+    {{ if or $tool (eq .Kind "404") }}<meta name="robots" content="noindex">{{ else }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+    <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+    <meta property="og:site_name" content="Vatsh Van">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $desc }}">
+    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:image" content="{{ $image }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vatsh Van, with a LiDAR view of a self-driving buggy planning its path">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800{{ if $tool }}&family=JetBrains+Mono:wght@400;500;700{{ end }}&display=swap">
     <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+    {{ if $math }}
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <script>
-      (function() {
-        const savedTheme = localStorage.getItem("site_theme");
-        if (savedTheme) {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-      })();
-    </script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
-    {{ block "head" . }}{{ end }}
+    {{ end }}
+    {{ if .IsHome }}
+    <script type="application/ld+json">
+    {{ dict "@context" "https://schema.org" "@type" "Person" "name" "Vatsh Van" "url" site.BaseURL "email" "mailto:24b2259@iitb.ac.in"
+      "affiliation" (dict "@type" "CollegeOrUniversity" "name" "Indian Institute of Technology Bombay")
+      "knowsAbout" (slice "Motion planning" "Autonomous vehicles" "Machine learning" "C++" "CUDA" "Python")
+      "sameAs" (slice "https://github.com/VatshVan" "https://www.linkedin.com/in/vatsh-van-iit-bombay/" "https://orcid.org/0009-0001-7236-8213") | jsonify | safeJS }}
+    </script>
+    {{ end }}
   </head>
   <body>
-    <div class="site-shell">
-      <div class="site-bg"></div>
-      <header class="topbar">
-        <a class="brand" href="{{ site.Home.RelPermalink }}">
-          <span class="brand-name">Vatsh Van</span>
-          <span class="brand-badge">IIT BOMBAY</span>
-        </a>
-        <nav class="nav">
-          {{ range site.Menus.main }}
-            <a href="{{ .URL }}" class="{{ if eq $.RelPermalink .URL }}active{{ end }}">{{ .Name }}</a>
-          {{ end }}
-        </nav>
-        <div style="display: flex; align-items: center; gap: 0.65rem;">
-          <button id="theme-toggle-btn" class="button button-outline" style="padding: 0.25rem 0.65rem; font-size: 0.72rem; border-radius: 999px;" onclick="toggleSiteTheme()" title="Toggle Black / White Mode">
-            <span id="theme-toggle-text">WHITE</span>
-          </button>
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span class="status-text">SYS: ACTIVE</span>
-          </div>
-        </div>
-      </header>
-      <main>
-        {{ block "main" . }}{{ end }}
-      </main>
-      <footer class="footer">
-        <div class="footer-left">
-          <strong>Vatsh Van</strong> &bull; Indian Institute of Technology Bombay
-          <p class="footer-sub">Quantitative Research &bull; Autonomous Systems &bull; Machine Learning</p>
-        </div>
-        <div class="footer-links">
-          <a href="https://github.com/VatshVan" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/vatsh-van-iit-bombay/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10485196" target="_blank" rel="noopener">SSRN Profile</a>
-          <a href="https://orcid.org/0009-0001-7236-8213" target="_blank" rel="noopener">ORCID</a>
-          <a href="mailto:24b2259@iitb.ac.in">Contact</a>
-          <a href="{{ "resume/" | relURL }}">Curriculum Vitae</a>
-        </div>
-      </footer>
-    </div>
-    <script>
-      function toggleSiteTheme() {
-        const current = document.documentElement.getAttribute("data-theme") || "pitch_black";
-        const next = (current === "white" || current === "light") ? "pitch_black" : "white";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("site_theme", next);
-        updateThemeBtnText();
-      }
-
-      function updateThemeBtnText() {
-        const btn = document.getElementById("theme-toggle-text");
-        if (!btn) return;
-        const current = document.documentElement.getAttribute("data-theme") || "pitch_black";
-        btn.textContent = (current === "white" || current === "light") ? "BLACK" : "WHITE";
-      }
-
-      document.addEventListener("DOMContentLoaded", updateThemeBtnText);
-    </script>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="wrap topbar">
+      {{ if not .IsHome }}<a class="brand" href="{{ "/" | relURL }}">Vatsh Van</a>{{ else }}<span class="brand" aria-hidden="true"></span>{{ end }}
+      <nav class="nav" aria-label="Main">
+        {{ range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if hasPrefix $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ if ne .Type "cmd" }}
+    <footer class="wrap footer">
+      <div class="lane"></div>
+      <div class="footer-main">
+        <p>Get in touch<a class="footer-email" href="mailto:24b2259@iitb.ac.in">24b2259@iitb.ac.in</a></p>
+        <ul class="footer-links">
+          <li><a href="https://github.com/VatshVan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/vatsh-van-iit-bombay/">LinkedIn</a></li>
+          <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10485196">SSRN</a></li>
+          <li><a href="https://orcid.org/0009-0001-7236-8213">ORCID</a></li>
+          <li><a href="{{ "cmd/" | relURL }}">Terminal</a></li>
+        </ul>
+      </div>
+    </footer>
+    {{ end }}
+    {{ if not $tool }}<script src="{{ "js/backdrop.js" | relURL }}" defer></script>{{ end }}
+    {{ block "scripts" . }}{{ end }}
   </body>
 </html>

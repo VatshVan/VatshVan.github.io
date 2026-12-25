@@ -1,7 +1,6 @@
 ---
-title: Projects
+title: "Projects"
+description: "Robotics, AI, machine learning and finance projects by Vatsh Van, IIT Bombay."
 ---
 
-Technical portfolio. Each project lives in its own folder so assets and write-ups stay encapsulated.
-
-This section is fully modular. Add a new project folder with an index.md and any local assets to publish a new card.
+Work from hackathons, competitions, courses and student clubs at IIT Bombay, newest first. My self-driving vehicle work has [its own page](/experience/sedrica/).

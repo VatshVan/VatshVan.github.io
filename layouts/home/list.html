@@ -1,9 +1,0 @@
-{{ define "main" }}
-<script>
-  // Redirect /home/ directly to root /
-  window.location.replace("{{ "/" | relURL }}");
-</script>
-<section class="panel">
-  <p class="lede">Redirecting to <a href="{{ "/" | relURL }}">Home</a>...</p>
-</section>
-{{ end }}

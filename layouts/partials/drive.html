@@ -1,0 +1,17 @@
+{{/* Film of a real drive and the interactive scene, shown on the SeDriCa page. */}}
+<section class="block film">
+  <video id="film" muted loop playsinline controls preload="none" width="576" height="702" poster="{{ "night-drive.jpg" | relURL }}" aria-label="Recorded LiDAR view of the buggy driving at night among people and vehicles"><source src="{{ "night-drive.mp4" | relURL }}" type="video/mp4"></video>
+  <div>
+    <h2>A night drive</h2>
+    <p>Twenty seconds from 20 December 2026, drawn from recorded data at real speed. This is a recording, not a simulation.</p>
+    <p>The green strip is the path the buggy has planned. Orange boxes are people, blue boxes are vehicles, and the lines show where each is expected to go.</p>
+  </div>
+</section>
+<section class="block">
+  <h2>Try the planner</h2>
+  <div class="scene"><canvas id="scene" role="img" aria-label="A buggy driving along a winding road, steering around parked vehicles"></canvas></div>
+  <div class="scene-bar">
+    <p>A small version of the same method, running in your browser. It tries 160 paths at a time: violet ones cost too much, amber ones are cheap, and it drives the white one.</p>
+    <div class="actions" id="scene-controls" style="margin:0" hidden><button type="button" class="button button-primary" id="scene-add">Block the road</button><button type="button" class="button" id="scene-toggle">Pause</button></div>
+  </div>
+</section>

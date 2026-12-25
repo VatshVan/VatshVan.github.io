@@ -1,120 +1,51 @@
-# Vatsh Van Portfolio
+# vatshvan.github.io
 
-This repository is a modular Hugo + Hugo Blox portfolio. The site is designed so you can add new content by dropping Markdown files into the right folder, while keeping the core configuration stable.
+My portfolio site, built with [Hugo](https://gohugo.io) and published to GitHub Pages by `.github/workflows/hugo.yaml` on every push to `main`.
 
-## What Goes Where
+## Preview it
 
-- `config/_default/` contains site-wide settings, menus, and theme parameters.
-- `content/authors/admin/_index.md` controls the About section and profile data.
-- `content/experience/` contains experience entries.
-- `content/project/` contains project entries.
-- `content/publications/` is ready for publication entries.
-- `layouts/` contains the custom homepage and list/single templates.
-- `static/css/site.css` controls the visual design.
-- `static/uploads/` is where shared files such as the resume PDF should live.
-
-## Horizontal Changes
-
-Horizontal changes mean adding more items of the same kind without changing the site architecture.
-
-### Add a new experience entry
-
-1. Create a new folder under `content/experience/`, for example `content/experience/new-role/`.
-2. Add an `index.md` file inside that folder.
-3. Put the front matter and content in that file.
-4. Add an optional `featured.svg`, `featured.png`, or similar image in the same folder.
-
-Example:
-
-```text
-content/experience/new-role/index.md
-content/experience/new-role/featured.svg
+```bash
+hugo server
 ```
 
-### Add a new project
+Use Hugo 0.125.4 (extended), the version the workflow uses.
 
-1. Create a new folder under `content/project/`.
-2. Add an `index.md` file in that folder.
-3. Add local assets next to the Markdown file if needed.
-4. Use tags and summary fields so the homepage card renders cleanly.
+## Where things live
 
-Example:
+| To change | Edit |
+| --- | --- |
+| Homepage text, skills, education, awards | `data/site_content.yaml` |
+| The four results on the homepage | `data/metrics.yaml` |
+| Key projects on the homepage, project filters | `data/home.yaml` |
+| A project | `content/project/<name>/index.md` |
+| A role | `content/experience/<name>/index.md` |
+| A publication | `content/publications/<name>/index.md` |
+| Activities on the resume page | `content/resume/_index.md` |
+| Menu | `config/_default/hugo.yaml` |
+| Templates and styles | `layouts/`, `static/css/site.css` |
+| Drawings on the project cards, one per project folder name | `static/js/art.js` |
+| Planner, its 3D scene, terminal, WorldQuant demo, page background | `static/js/planner.js`, `scene.js`, `terminal.js`, `signals.js`, `backdrop.js` |
 
-```text
-content/project/my-project/index.md
-content/project/my-project/featured.svg
-content/project/my-project/demo.gif
+The resume page, the terminal page (`/cmd/`) and the admin console (`/console/`) read these same files, so each fact is written once.
+
+## Add a project
+
+Create `content/project/my-project/index.md`:
+
+```yaml
+---
+title: "My Project"
+organization: "Course, club or competition"
+date: 2026-11-01
+date_end: 2026-12-31
+summary: "One plain sentence: what it does and for whom."
+tags:
+  - "AI & software"
+---
 ```
 
-### Add a publication
+Include one of the filter names from `data/home.yaml` as a tag so the project shows up under that filter. Equations work with `$$ ... $$` and `\( ... \)`.
 
-1. Create a new folder under `content/publications/`.
-2. Add an `index.md` file.
-3. Add any figures or PDFs in the same folder.
+## Resume PDF
 
-### Add or replace the resume
-
-1. Put the PDF in `static/uploads/`.
-2. Name it `Vatsh_Van_Resume.pdf` to match the existing menu link.
-3. If the filename changes, update `config/_default/menus.yaml`.
-
-## Vertical Changes
-
-Vertical changes mean changing how the site works or looks globally.
-
-### Change the homepage layout
-
-- Edit `layouts/index.html` to change section order, add new blocks, or change how cards are rendered.
-- Edit `layouts/_default/baseof.html` if you want to change the global wrapper, header, footer, fonts, or math loading.
-
-### Change the visual design
-
-- Edit `static/css/site.css` to update colors, spacing, typography, shadows, and responsiveness.
-- If you want a very different look, change the CSS variables at the top of the file first.
-
-### Change global navigation
-
-- Edit `config/_default/menus.yaml` to add, remove, or rename menu links.
-- Keep the anchor targets in sync with the homepage sections in `layouts/index.html`.
-
-### Change site metadata
-
-- Edit `config/_default/hugo.yaml` for title, base URL, and module imports.
-- Edit `config/_default/params.yaml` for theme mode and math support.
-
-## Content Rules
-
-- Use one Markdown file per item.
-- Keep images or supporting files inside the same folder as the Markdown file when the asset belongs to a single item.
-- Prefer bundle folders like `content/project/name/index.md` over loose files when a page needs its own assets.
-- Use plain Markdown for content whenever possible.
-- Use the existing front matter fields when adding new entries so the homepage can render them automatically.
-
-## Adding A New Section
-
-If you want a brand-new section, such as `awards`, `talks`, or `blog`:
-
-1. Create a new folder under `content/`, for example `content/awards/`.
-2. Add an `_index.md` file for the section.
-3. Add one `index.md` file per item inside a folder or as standalone pages, depending on how much asset isolation you need.
-4. Update `layouts/index.html` if you want the new section on the homepage.
-5. Update `config/_default/menus.yaml` if you want it in the top navigation.
-
-## Build And Deploy
-
-- GitHub Pages deployment is configured in `.github/workflows/hugo.yaml`.
-- The workflow builds with `hugo --gc --minify` and deploys to GitHub Pages.
-- Keep the site static and asset-light for fast loading.
-
-## Recommended Workflow
-
-1. Add or edit Markdown in `content/`.
-2. Add any local images or files inside the same content folder.
-3. Only edit `layouts/` or `config/` if you are changing site behavior or appearance.
-4. Commit and deploy.
-
-## Notes
-
-- The site is modular by design, so most new content should not require config changes.
-- If a page looks wrong, check the front matter first, then the matching template in `layouts/`.
-- If you want a new homepage card style, update the template and the CSS together.
+`Technology_2_Pager.pdf` is the public copy, served at `/Vatsh_Van_Resume.pdf`. It leaves out the phone number and CPI; check that when replacing it.

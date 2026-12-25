@@ -1,7 +1,1 @@
-params:
-  theme:
-    color: minimal
-    font: minimal
-    mode: system
-  extensions:
-    math: true
+description: "Vatsh Van, Mechanical Engineering at IIT Bombay. Motion planning and controls for self-driving vehicles, AI systems, and quantitative research."

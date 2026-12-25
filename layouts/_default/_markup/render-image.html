@@ -1,0 +1,5 @@
+{{- with .Page.Resources.Get .Destination -}}
+{{- partial "photo.html" (dict "image" . "alt" $.PlainText "caption" $.Title) -}}
+{{- else -}}
+{{- errorf "Photo %q not found for %s" .Destination .Page.Path -}}
+{{- end -}}

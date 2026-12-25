@@ -1,0 +1,5 @@
+{{/* A role's own photo if its folder has one, otherwise its drawing. */}}
+{{- with .Resources.GetMatch "crowd.jpg" -}}
+{{- $a := .Resize "800x webp q82" -}}{{- $b := .Resize "1400x webp q82" -}}
+<img class="role-image" src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 800w, {{ $b.RelPermalink }} 1400w" sizes="(max-width: 1000px) 95vw, 48vw" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async" alt="The self-driving buggy on a busy campus road, drawn from its LiDAR recording">
+{{- else -}}{{ partial "art.html" (dict "page" . "class" "role-image") }}{{- end -}}

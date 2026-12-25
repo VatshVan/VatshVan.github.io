@@ -1,12 +1,11 @@
 baseURL: 'https://vatshvan.github.io/'
-title: 'Vatsh Van | Quantitative Research & Autonomous Systems'
-theme: ['github.com/HugoBlox/hugo-blox-builder/modules/blox-bootstrap/v5']
+title: 'Vatsh Van'
+languageCode: en
+enableRobotsTXT: true
+disableKinds: [taxonomy, term, RSS]
 
 menu:
   main:
-    - name: Home
-      url: '/'
-      weight: 10
     - name: Experience
       url: '/experience/'
       weight: 20
@@ -19,10 +18,28 @@ menu:
     - name: Resume
       url: '/resume/'
       weight: 50
-    - name: Terminal
-      url: '/cmd/'
-      weight: 60
+
+# The resume PDF stays at the repository root so existing links to it keep
+# working, and is also served by the site as /Vatsh_Van_Resume.pdf.
+module:
+  mounts:
+    - source: static
+      target: static
+    - source: Technology_2_Pager.pdf
+      target: static/Vatsh_Van_Resume.pdf
 
 minify:
   disableXML: true
   minifyOutput: true
+
+# Pass equations through to KaTeX untouched.
+markup:
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['$$', '$$']]
+          inline: [['\(', '\)']]

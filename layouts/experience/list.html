@@ -1,20 +1,21 @@
 {{ define "main" }}
-<section class="page-hero">
-  <div class="eyebrow-badge">
-    <span class="pulse-dot-green"></span>
-    <span>RESEARCH & ENGINEERING DOSSIER</span>
+<header class="wrap page-head"><h1>{{ .Title }}</h1></header>
+{{ range .RegularPages.ByDate.Reverse }}
+<section class="wrap block job">
+  <div class="job-text">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p class="entry-org">{{ .Params.organization }}<br>{{ partial "dates.html" . }}</p>
+    <p>{{ .Params.summary }}</p>
+    {{ partial "tags.html" . }}
+    <p class="actions"><a class="button button-primary" href="{{ .RelPermalink }}">Full story</a></p>
   </div>
-  <h1>Professional Engagements</h1>
-  <p class="page-intro">
-    Systematic alpha factor research at WorldQuant BRAIN, real-time autonomous controls and state estimation at SeDriCa (IIT Bombay), and engineering team management.
-  </p>
-</section>
-
-<section class="panel">
-  <div class="stack">
-    {{ range sort .Pages "Date" "desc" }}
-      {{ partial "unified_card.html" . }}
-    {{ end }}
-  </div>
+  <div class="job-media">{{ partial "role-media.html" . }}</div>
 </section>
 {{ end }}
+<section class="wrap block">
+  <h2>Mentoring and activities</h2>
+  {{ with site.GetPage "/resume" }}<div class="activities">{{ .Content }}</div>{{ end }}
+</section>
+<section class="wrap block"><h2>Awards</h2><div class="spread">{{ partial "honors.html" . }}</div></section>
+{{ end }}
+{{ define "scripts" }}<script src="{{ "js/art.js" | relURL }}" defer></script>{{ end }}

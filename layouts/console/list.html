@@ -8,6 +8,8 @@
 {{ $competencies := $content.competencies }}
 {{ $education := $content.education }}
 {{ $honors := $content.honors }}
+{{ $pages := partial "console_data.html" . }}
+{{ $build := printf "%s%s" ($content | jsonify) ($metrics | jsonify) | md5 }}
 
 <div class="console-wrapper" id="console-app">
   <!-- Auth Gate Overlay -->
@@ -116,10 +118,7 @@
 
     <!-- Navigation Tabs -->
     <div class="console-tabs">
-      <button class="console-tab active" data-tab="tab-appearance" onclick="switchTab('tab-appearance')">
-        [01] APPEARANCE & FONTS
-      </button>
-      <button class="console-tab" data-tab="tab-headings" onclick="switchTab('tab-headings')">
+      <button class="console-tab active" data-tab="tab-headings" onclick="switchTab('tab-headings')">
         [02] HEADINGS & HERO
       </button>
       <button class="console-tab" data-tab="tab-metrics" onclick="switchTab('tab-metrics')">
@@ -146,7 +145,7 @@
     </div>
 
     <!-- TAB 1: APPEARANCE & FONTS -->
-    <div class="console-pane active" id="tab-appearance">
+    <div class="console-pane" id="tab-appearance">
       <div class="pane-header">
         <div>
           <h3>Theme, Typography & Grid Customizer</h3>
@@ -222,7 +221,7 @@
     </div>
 
     <!-- TAB 2: HEADINGS & HERO -->
-    <div class="console-pane" id="tab-headings">
+    <div class="console-pane active" id="tab-headings">
       <div class="pane-header">
         <div>
           <h3>Headings, Hero Text & Dossier Specs</h3>
@@ -239,28 +238,28 @@
         <div class="edit-card-title">FLAGSHIP HERO SECTION</div>
         <div class="form-group">
           <label>HERO EYEBROW BADGE</label>
-          <input type="text" id="h-eyebrow" value="{{ with $hero.eyebrow }}{{ . }}{{ else }}IIT BOMBAY • QUANT • AUTONOMOUS SYSTEMS{{ end }}">
+          <input type="text" id="h-eyebrow" value="{{ $hero.eyebrow }}">
         </div>
         <div class="form-group">
           <label>HERO MAIN HEADLINE</label>
-          <input type="text" id="h-heading" value="{{ with $hero.heading }}{{ . }}{{ else }}Quantitative Alpha Research & Autonomous Controls{{ end }}">
+          <input type="text" id="h-heading" value="{{ $hero.heading }}">
         </div>
         <div class="form-group">
           <label>HERO LEDE PARAGRAPH (HTML ALLOWED)</label>
-          <textarea id="h-lede" rows="3">{{ with $hero.lede }}{{ . }}{{ else }}Mechanical Engineering undergraduate at <strong>IIT Bombay</strong> with a Minor in <strong>AI & Data Science (CMInDS)</strong>. Bridging stochastic modeling, portfolio optimization, and machine learning with ultra-low-latency autonomous control runtimes.{{ end }}</textarea>
+          <textarea id="h-lede" rows="3">{{ $hero.lede }}</textarea>
         </div>
         <div class="form-row">
           <div class="form-group" style="flex: 1;">
             <label>PRIMARY BUTTON TEXT</label>
-            <input type="text" id="h-btn-primary" value="{{ with $hero.primary_btn_text }}{{ . }}{{ else }}EXPLORE PROJECTS{{ end }}">
+            <input type="text" id="h-btn-primary" value="{{ $hero.primary_btn_text }}">
           </div>
           <div class="form-group" style="flex: 1;">
             <label>SECONDARY BUTTON TEXT</label>
-            <input type="text" id="h-btn-secondary" value="{{ with $hero.secondary_btn_text }}{{ . }}{{ else }}EXPERIENCE{{ end }}">
+            <input type="text" id="h-btn-secondary" value="{{ $hero.secondary_btn_text }}">
           </div>
           <div class="form-group" style="flex: 1;">
             <label>CV BUTTON TEXT</label>
-            <input type="text" id="h-btn-cv" value="{{ with $hero.cv_btn_text }}{{ . }}{{ else }}CURRICULUM VITAE{{ end }}">
+            <input type="text" id="h-btn-cv" value="{{ $hero.cv_btn_text }}">
           </div>
         </div>
       </div>
@@ -270,23 +269,23 @@
           <div class="edit-card-title">SECTION HEADINGS</div>
           <div class="form-group">
             <label>EXPERIENCE EYEBROW & TITLE</label>
-            <input type="text" id="sec-exp-eye" value="{{ with $sections.experience_eyebrow }}{{ . }}{{ else }}PROFESSIONAL TRAJECTORY{{ end }}" style="margin-bottom: 0.35rem;">
-            <input type="text" id="sec-exp-title" value="{{ with $sections.experience_title }}{{ . }}{{ else }}Core Engagements{{ end }}">
+            <input type="text" id="sec-exp-eye" value="{{ $sections.experience_eyebrow }}" style="margin-bottom: 0.35rem;">
+            <input type="text" id="sec-exp-title" value="{{ $sections.experience_title }}">
           </div>
           <div class="form-group">
             <label>PROJECTS EYEBROW & TITLE</label>
-            <input type="text" id="sec-proj-eye" value="{{ with $sections.projects_eyebrow }}{{ . }}{{ else }}RESEARCH & IMPLEMENTATIONS{{ end }}" style="margin-bottom: 0.35rem;">
-            <input type="text" id="sec-proj-title" value="{{ with $sections.projects_title }}{{ . }}{{ else }}Featured Technical Projects{{ end }}">
+            <input type="text" id="sec-proj-eye" value="{{ $sections.projects_eyebrow }}" style="margin-bottom: 0.35rem;">
+            <input type="text" id="sec-proj-title" value="{{ $sections.projects_title }}">
           </div>
           <div class="form-group">
             <label>COMPETENCIES EYEBROW & TITLE</label>
-            <input type="text" id="sec-comp-eye" value="{{ with $sections.competencies_eyebrow }}{{ . }}{{ else }}CAPABILITIES MATRIX{{ end }}" style="margin-bottom: 0.35rem;">
-            <input type="text" id="sec-comp-title" value="{{ with $sections.competencies_title }}{{ . }}{{ else }}Technical Competencies{{ end }}">
+            <input type="text" id="sec-comp-eye" value="{{ $sections.competencies_eyebrow }}" style="margin-bottom: 0.35rem;">
+            <input type="text" id="sec-comp-title" value="{{ $sections.competencies_title }}">
           </div>
           <div class="form-group">
             <label>SCHOLASTIC EYEBROW & TITLE</label>
-            <input type="text" id="sec-sch-eye" value="{{ with $sections.scholastic_eyebrow }}{{ . }}{{ else }}ACADEMIC EXCELLENCE{{ end }}" style="margin-bottom: 0.35rem;">
-            <input type="text" id="sec-sch-title" value="{{ with $sections.scholastic_title }}{{ . }}{{ else }}Scholastic Honors & Education{{ end }}">
+            <input type="text" id="sec-sch-eye" value="{{ $sections.scholastic_eyebrow }}" style="margin-bottom: 0.35rem;">
+            <input type="text" id="sec-sch-title" value="{{ $sections.scholastic_title }}">
           </div>
         </div>
 
@@ -303,7 +302,7 @@
 
           <div class="form-group" style="margin-bottom: 1.25rem;">
             <label>ROLE / DEGREE SHORT BADGE</label>
-            <input type="text" id="prof-role-short" value="{{ with $profile.role_short }}{{ . }}{{ else }}Undergrad • BTech'28{{ end }}">
+            <input type="text" id="prof-role-short" value="{{ $profile.role_short }}">
           </div>
 
           <div id="dynamic-specs-container" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
@@ -398,15 +397,15 @@
           <div class="edit-card-title">ACADEMIC PROFILE & DEGREE</div>
           <div class="form-group">
             <label>INSTITUTION NAME</label>
-            <input type="text" id="edu-inst" value="{{ with $education.institution }}{{ . }}{{ else }}Indian Institute of Technology Bombay{{ end }}">
+            <input type="text" id="edu-inst" value="{{ $education.institution }}">
           </div>
           <div class="form-group">
             <label>DEGREE PROGRAM & CLASS</label>
-            <input type="text" id="edu-degree" value="{{ with $education.degree }}{{ . }}{{ else }}B.Tech in Mechanical Engineering • Class of 2028{{ end }}">
+            <input type="text" id="edu-degree" value="{{ $education.degree }}">
           </div>
           <div class="form-group">
             <label>MINOR PROGRAM & DEPARTMENT</label>
-            <input type="text" id="edu-minor" value="{{ with $education.minor }}{{ . }}{{ else }}Minor in Artificial Intelligence & Data Science • Centre for Machine Intelligence and Data Science (CMInDS){{ end }}">
+            <input type="text" id="edu-minor" value="{{ $education.minor }}">
           </div>
 
           <div style="border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; margin-top: 1.25rem;">
@@ -639,8 +638,8 @@
         <div class="form-group" style="flex: 3;">
           <label>SELECT ROLE TO EDIT</label>
           <select id="exp-selector" onchange="handleSelectExp(this.value)">
-            <option value="worldquant">WorldQuant BRAIN (Master Consultant)</option>
-            <option value="sedrica">SeDriCa (Controls & State Estimation &bull; Team Manager)</option>
+            <option value="worldquant">WorldQuant BRAIN</option>
+            <option value="sedrica">SeDriCa (Team Manager)</option>
             <option value="__new__">+ Create New Experience</option>
           </select>
         </div>
@@ -1040,144 +1039,12 @@
 const REPO_OWNER = "VatshVan";
 const REPO_NAME = "vatshvan.github.io";
 
-// Comprehensive Projects Directory
-const PROJECTS_DATA = {
-  "regime-portfolio-optimization": {
-    title: "Regime-Aware Portfolio Optimization",
-    slug: "regime-portfolio-optimization",
-    org: "Summer of Quant, Quant Club | IIT Bombay",
-    date: "2026-06-01",
-    tags: "Quantitative Finance, Hidden Markov Models, Convex Optimization, CUSUM Sampling",
-    summary: "Built a regime-switching portfolio optimizer combining Gaussian HMMs, Random Forest meta-models, and convex allocation across 503 equities.",
-    content: `### Executive Overview
-Integrated Gaussian Hidden Markov Models (HMMs), Random Forest meta-models, and convex portfolio optimization across 503 equities (2018–2024).
-
-### Key Methodological Innovations
-* **CUSUM Sampling & Triple Barrier Method**: Sampled informative event timestamps, filtering microstructural noise with 5-day horizon and 1.5x dynamic ATR thresholds.
-* **Purged 5-Fold Cross-Validation**: Implemented with 1% embargo periods preventing information leakage.
-* **Regime-Conditional Allocation**: Transitioned dynamically between Maximum Sharpe (bullish) and Hierarchical Risk Parity (high-volatility).`
-  },
-  "quant-alley": {
-    title: "Chicago Quant Alley: Crypto Strategy Simulator",
-    slug: "quant-alley",
-    org: "Personal Quant Initiative",
-    date: "2025-05-01",
-    tags: "Options Trading, CCXT, Multi-Armed Bandits, Risk Management",
-    summary: "Mid-frequency Bitcoin options and futures trading simulator with slippage modeling, async CCXT execution, and Multi-Armed Bandit parameter tuning.",
-    content: `### Executive Overview
-Engineered a mid-frequency options and futures trading simulator for cryptocurrency derivatives, modeling market impact, dynamic strike selection, and transaction costs.
-
-### Technical Details
-* **Multi-Armed Bandit Tuning**: Optimized delta hedging frequencies and dynamic strike selection.
-* **Async CCXT Execution**: Integrated asynchronous order routing for simulated low-latency order placement.`
-  },
-  "spatial-hyper-mpc": {
-    title: "Spatial Hyper-MPC with Neural Policy Distillation",
-    slug: "spatial-hyper-mpc",
-    org: "ME444 Course Project | Guide: Prof. Seshu Pasumarthy, IIT Bombay",
-    date: "2026-03-01",
-    tags: "Autonomous Controls, Model Predictive Control, Neural Policy Distillation, OSQP",
-    summary: "Hybrid Neural-MPC controller for 6-DOF active suspension using OSQP and Joint EKF, cutting peak angular velocity by 3x.",
-    content: `### Executive Overview
-Engineered an ultra-fast, high-dimensional control framework for active vehicle suspension systems subjected to aggressive spatial road disturbances.
-
-### Technical Architecture
-* **OSQP Convex Formulation**: Formulated a 40-step horizon quadratic program with dynamic state constraints.
-* **Neural Policy Distillation**: Distilled the online MPC solver into a 4,736-parameter MLP with 20,000 expert trajectories, running at 100+ Hz.`
-  },
-  "inverse-elasticity-pinn": {
-    title: "Inverse Elasticity Physics-Informed NN",
-    slug: "inverse-elasticity-pinn",
-    org: "ME444 Project | Guide: Prof. Seshu Pasumarthy, IIT Bombay",
-    date: "2026-03-01",
-    tags: "Machine Learning, Physics-Informed Neural Networks, Inverse Elasticity, Sobol Points",
-    summary: "Direct Hybrid Collocation PINN estimating Young's modulus fields across additive manufacturing lattice specimens.",
-    content: `### Executive Overview
-Engineered a Direct Hybrid Collocation Physics-Informed Neural Network (PINN) to resolve the inverse problem of non-destructive Young's modulus distribution estimation in additive manufacturing specimens.
-
-### Mathematical Formulation
-Enforces 2D Cauchy Momentum PDEs with Sobol quasi-random collocation sampling.`
-  },
-  "super-resolution": {
-    title: "Single Image Super Resolution (EDSR)",
-    slug: "super-resolution",
-    org: "Deep Learning Research",
-    date: "2026-03-01",
-    tags: "Deep Learning, Computer Vision, EDSR, PyTorch AMP, Satellite Imagery",
-    summary: "EDSR with 32 residual blocks and PyTorch AMP, achieving 34.84 dB PSNR on DIV2K and 37.47 dB PSNR on Sen2Venus satellite imagery.",
-    content: `### Executive Overview
-Implemented an Enhanced Deep Residual Network (EDSR) for 4x Single Image Super-Resolution with 32 residual blocks and 256 feature channels.
-
-### Benchmarks
-* DIV2K Benchmark: 34.84 dB PSNR / 0.932 SSIM.
-* Sen2Venus Satellite Benchmark: 37.47 dB PSNR.`
-  },
-  "cosmic-detective": {
-    title: "The Cosmic Detective: Multi-Agent AI",
-    slug: "cosmic-detective",
-    org: "Astronomy & AI Research",
-    date: "2026-05-01",
-    tags: "Multi-Agent AI, Knowledge Graphs, Neo4j, Gemini Pro, FITS Parsing",
-    summary: "Multi-agent AI system for autonomous sky survey exploration, transient detection, and hypothesis generation.",
-    content: `### Executive Overview
-Architected a multi-agent autonomous system combining Gemini models, Neo4j knowledge graphs, and Swift FITS astronomical data parsing for transient astrophysical event detection.`
-  },
-  "spatial-anc": {
-    title: "Spatial Active Noise Control",
-    slug: "spatial-anc",
-    org: "Acoustics & Signal Processing Project",
-    date: "2026-01-01",
-    tags: "Signal Processing, Adaptive Filters, FxLMS, Active Noise Control",
-    summary: "Multi-channel spatial active noise cancellation system using filtered-X LMS algorithms and acoustic transfer function modeling.",
-    content: `### Executive Overview
-Designed and simulated a multi-zone spatial Active Noise Control (ANC) system utilizing multichannel Filtered-X Least Mean Squares (FxLMS) algorithms.`
-  },
-  "wildlife-hotspot-detector": {
-    title: "Wildlife Hotspot Detector",
-    slug: "wildlife-hotspot-detector",
-    org: "Computer Vision & Edge Systems",
-    date: "2025-11-01",
-    tags: "Edge AI, Computer Vision, YOLO, Thermal Imaging",
-    summary: "Low-power edge AI detection system fusing thermal and visible imagery for real-time human-wildlife conflict mitigation.",
-    content: `### Executive Overview
-Developed an edge-deployable computer vision system for real-time wildlife tracking and human-wildlife conflict zone alerting.`
-  },
-  "derivatives-math": {
-    title: "Mathematics of Derivative Pricing",
-    slug: "derivatives-math",
-    org: "Independent Quantitative Study",
-    date: "2025-08-01",
-    tags: "Quantitative Finance, Stochastic Calculus, Black-Scholes, Martingales",
-    summary: "Rigorous derivations and numerical schemes for Black-Scholes PDEs, Feynman-Kac theorems, and risk-neutral pricing.",
-    content: `### Executive Overview
-Analytical derivations and numerical finite-difference schemes for European, American, and Asian option pricing under Black-Scholes and local volatility frameworks.`
-  },
-  "interest-rate-hikes": {
-    title: "Effects of Interest Rate Hikes (Vasicek)",
-    slug: "interest-rate-hikes",
-    slug: "derivative-pricing",
-    org: "Maths & Physics Club &bull; Summer of Science",
-    date: "2025-07-10",
-    tags: "Financial Engineering, Stochastic Calculus, Black-Scholes, Monte Carlo",
-    summary: "Black-Scholes model implementation with stochastic calculus, risk-neutral pricing, Greeks analysis, and finite-difference methods.",
-    content: `### Executive Overview
-Implemented the Black-Scholes model for European options using stochastic processes and risk-neutral valuation in Python.`
-  },
-  "ssmphony": {
-    title: "SSMphony: Linear Audio Generation",
-    slug: "ssmphony",
-    org: "Generative AI Research",
-    date: "2026-04-01",
-    tags: "Generative AI, State Space Models, Mamba, Audio Synthesis",
-    summary: "Sub-quadratic generative audio synthesis utilizing Structured State Space (S4/Mamba) layers for long-range audio waveform modeling.",
-    content: `### Executive Overview
-Engineered a linear-complexity generative audio architecture replacing quadratic attention with discretized state space models for ultra-long acoustic sequence generation.`
-  }
-};
+// Loaded from the site's own content files when the site is built.
+const PROJECTS_DATA = {{ $pages.projects | jsonify | safeJS }};
 
 // Dynamic Hugo Data Injection
-const INITIAL_SITE_CONTENT = {{ site.Data.site_content | jsonify }};
-const INITIAL_METRICS = {{ site.Data.metrics | jsonify }};
+const INITIAL_SITE_CONTENT = {{ site.Data.site_content | jsonify | safeJS }};
+const INITIAL_METRICS = {{ site.Data.metrics | jsonify | safeJS }};
 
 let currentSpecs = (INITIAL_SITE_CONTENT && INITIAL_SITE_CONTENT.profile && INITIAL_SITE_CONTENT.profile.specs) ? JSON.parse(JSON.stringify(INITIAL_SITE_CONTENT.profile.specs)) : [];
 let currentAffiliations = (INITIAL_SITE_CONTENT && INITIAL_SITE_CONTENT.profile && INITIAL_SITE_CONTENT.profile.affiliations) ? JSON.parse(JSON.stringify(INITIAL_SITE_CONTENT.profile.affiliations)) : [];
@@ -1193,7 +1060,7 @@ let currentHonors = (INITIAL_SITE_CONTENT && INITIAL_SITE_CONTENT.honors) ? JSON
 
 function loadCachedState() {
   try {
-    const cachedContent = localStorage.getItem("cached_site_content");
+    const cachedContent = localStorage.getItem("cached_site_content_{{ $build | safeJS }}");
     if (cachedContent) {
       const data = JSON.parse(cachedContent);
       if (data.hero) {
@@ -1234,7 +1101,7 @@ function loadCachedState() {
       if (Array.isArray(data.honors)) currentHonors = data.honors;
     }
 
-    const cachedMetrics = localStorage.getItem("cached_metrics");
+    const cachedMetrics = localStorage.getItem("cached_metrics_{{ $build | safeJS }}");
     if (cachedMetrics) {
       const metricsData = JSON.parse(cachedMetrics);
       if (Array.isArray(metricsData)) currentSlides = metricsData;
@@ -1676,7 +1543,7 @@ function saveSiteContentCache() {
     education: currentEducation,
     honors: currentHonors
   };
-  localStorage.setItem("cached_site_content", JSON.stringify(cacheObj));
+  localStorage.setItem("cached_site_content_{{ $build | safeJS }}", JSON.stringify(cacheObj));
 }
 
 function generateSiteContentYaml() {
@@ -2070,7 +1937,7 @@ function updateMetricsPreview() {
 }
 
 function deployMetrics() {
-  localStorage.setItem("cached_metrics", JSON.stringify(currentSlides));
+  localStorage.setItem("cached_metrics_{{ $build | safeJS }}", JSON.stringify(currentSlides));
   let yaml = "items:\n";
   currentSlides.forEach(s => {
     yaml += `  - label: "${s.label.replace(/"/g, '\\"')}"\n`;
@@ -2112,64 +1979,25 @@ function loadNewProjectTemplate() {
   document.getElementById("p-slug").value = "new-project-slug";
   document.getElementById("p-org").value = "IIT Bombay";
   document.getElementById("p-date").value = new Date().toISOString().split("T")[0];
-  document.getElementById("p-tags").value = "Quantitative Research, Python, C++";
-  document.getElementById("p-summary").value = "Overview of the implementation, mathematical framework, and quantitative results.";
-  document.getElementById("p-content").value = `### Executive Overview
-Brief description of the problem, motivation, and solution architecture.
+  document.getElementById("p-tags").value = "AI & software, Python";
+  document.getElementById("p-summary").value = "One plain sentence: what it does and for whom.";
+  document.getElementById("p-content").value = `What problem this solves, in a sentence or two.
 
-### Technical Methodology
-* Algorithmic formulation and mathematical derivations:
-$$ f(x) = \\arg\\min_w \\frac{1}{2} w^T \\Sigma w - \\lambda \\mu^T w $$
-* Numerical implementations and runtime optimizations.
+### What I built
 
-### Empirical Results & Benchmarks
-* Performance metrics and backtest outcomes.`;
+* First part
+* Second part
+
+### Result
+
+What it achieved, with a number you can back up.`;
 }
 
 function applyProjectPreset(preset) {
-  if (!preset) return;
-  if (preset === "quant") {
-    document.getElementById("p-title").value = "Statistical Arbitrage & Alpha Engine";
-    document.getElementById("p-slug").value = "statistical-arbitrage-engine";
-    document.getElementById("p-org").value = "Quant Club | IIT Bombay";
-    document.getElementById("p-date").value = new Date().toISOString().split("T")[0];
-    document.getElementById("p-tags").value = "Quantitative Finance, Statistical Arbitrage, Pairs Trading, Kalman Filters";
-    document.getElementById("p-summary").value = "Cointegration-based statistical arbitrage engine with dynamic Kalman spread estimation and risk-controlled execution.";
-    document.getElementById("p-content").value = `### Executive Overview
-Developed an institutional-grade pairs trading and statistical arbitrage strategy on high-frequency order books.
-
-### Mathematical Framework
-* **Engle-Granger & Johansen Cointegration**: Identified mean-reverting asset pairs across liquid equities.
-* **Kalman Filter Dynamic Hedge Ratio**:
-$$ y_t = \\beta_t x_t + \\epsilon_t, \\quad \\beta_t = \\beta_{t-1} + \\eta_t $$
-* **Risk Controls**: Dynamic stop-loss barriers and volatility-adjusted position sizing.`;
-  } else if (preset === "autonomy") {
-    document.getElementById("p-title").value = "Real-Time Autonomous Trajectory Planner";
-    document.getElementById("p-slug").value = "autonomous-trajectory-planner";
-    document.getElementById("p-org").value = "SeDriCa UMIC | IIT Bombay";
-    document.getElementById("p-date").value = new Date().toISOString().split("T")[0];
-    document.getElementById("p-tags").value = "Autonomous Controls, Trajectory Optimization, ROS 2, C++, Acados";
-    document.getElementById("p-summary").value = "Nonlinear Model Predictive Control trajectory generator running at 100 Hz on embedded x86 Linux.";
-    document.getElementById("p-content").value = `### Executive Overview
-Engineered a real-time trajectory optimization pipeline for high-speed autonomous navigation under dynamic obstacle constraints.
-
-### Architecture & Optimization
-* **Real-Time Iteration (RTI) Scheme**: Solved with Acados Sequential Quadratic Programming (SQP).
-* **Sensor Integration**: Direct ROS 2 node interfacing RTK GNSS and dual IMU fusion.`;
-  } else if (preset === "deeplearning") {
-    document.getElementById("p-title").value = "Foundation Model Latency Optimization";
-    document.getElementById("p-slug").value = "foundation-model-optimization";
-    document.getElementById("p-org").value = "CMInDS | IIT Bombay";
-    document.getElementById("p-date").value = new Date().toISOString().split("T")[0];
-    document.getElementById("p-tags").value = "Deep Learning, PyTorch, Model Quantization, TensorRT, CUDA";
-    document.getElementById("p-summary").value = "Optimized transformer inference pipelines using INT8 post-training quantization and custom CUDA flash-attention kernels.";
-    document.getElementById("p-content").value = `### Executive Overview
-Implemented high-throughput low-latency inference runtimes for transformer and state-space models.
-
-### Benchmarks
-* 4.2x latency reduction via TensorRT execution graphs.
-* Maintained 99.4% task accuracy under 8-bit quantization.`;
-  }
+  const tags = { quant: "Finance", autonomy: "Robotics & control", deeplearning: "Machine learning" }[preset];
+  if (!tags) return;
+  loadNewProjectTemplate();
+  document.getElementById("p-tags").value = tags;
   logTerm("info", `[PROJECTS] Loaded domain preset: ${preset}.`);
 }
 
@@ -2187,11 +2015,12 @@ function deployProject() {
     return;
   }
 
+  const dateEnd = (PROJECTS_DATA[slug] && PROJECTS_DATA[slug].date_end) || "";
   const md = `---
 title: "${title.replace(/"/g, '\\"')}"
 organization: "${org.replace(/"/g, '\\"')}"
 date: ${date}
-draft: false
+${dateEnd ? `date_end: ${dateEnd}\n` : ""}draft: false
 summary: "${summary}"
 tags:
 ${tags}
@@ -2205,6 +2034,7 @@ ${body}
     slug: slug,
     org: org,
     date: date,
+    date_end: dateEnd,
     tags: document.getElementById("p-tags").value.trim(),
     summary: summary,
     content: body
@@ -2222,48 +2052,7 @@ function deleteCurrentProject() {
 }
 
 // TAB 5: PUBLICATIONS & PRE-PRINTS MANAGEMENT
-const PUBLICATIONS_DATA = {
-  "derivative-pricing": {
-    title: "Mathematics of Derivative Pricing: Theory and Computational Implementation",
-    slug: "derivative-pricing",
-    venue: "SSRN Electronic Journal (Pre-Print ID: 6439720) & IIT Bombay",
-    date: "2025-07-15",
-    ssrn_id: "6439720",
-    url_ssrn: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6439720",
-    url_pdf: "https://drive.google.com/file/d/1f_SgJi7vGpL9-7TIhU96r7zdb4itlnQH/view?usp=sharing",
-    orcid: "0009-0001-7236-8213",
-    author_ssrn: "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10485196",
-    tags: "SSRN Pre-print, Black-Scholes PDE, Stochastic Calculus, Martingale Pricing, Monte Carlo Simulation, Greeks Sensitivity",
-    summary: "Rigorous investigation into stochastic calculus, Black-Scholes PDE derivation, equivalent martingale measures, Greeks sensitivity analysis, and Monte Carlo option pricing engines.",
-    content: `### Abstract
-This technical monograph explores the mathematical foundations and computational realization of modern derivative pricing. Beginning with discrete binomial lattices and Brownian motion kinematics, we derive the fundamental Black-Scholes partial differential equation under non-arbitrage principles and Feynman-Kac representations. We formulate numerical schemes using both vectorized Monte Carlo methods with antithetic variate variance reduction and finite-difference PDE solvers for early-exercise American options. Complete Python workflows evaluate Greeks surfaces and delta-hedging performance under realistic volatility and transaction frictions.
-
----
-
-### Publication & Pre-print Details
-* **SSRN Pre-print**: [https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6439720](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6439720) (Abstract ID: \`6439720\`)
-* **SSRN Author Profile**: [Vatsh Van on SSRN (Author ID: 10485196)](https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10485196)
-* **Author ORCID**: [0009-0001-7236-8213](https://orcid.org/0009-0001-7236-8213)
-* **Primary Affiliation**: Department of Mechanical Engineering & Centre for Machine Intelligence and Data Science (CMInDS), Indian Institute of Technology Bombay
-* **Full Technical Report (PDF)**: [View on Google Drive](https://drive.google.com/file/d/1f_SgJi7vGpL9-7TIhU96r7zdb4itlnQH/view?usp=sharing)
-* **Open-Source Code**: [GitHub Repository \`Mathematics_Of_Pricing_Derivatives\`](https://github.com/VatshVan/Mathematics_Of_Pricing_Derivatives)`
-  },
-  "inverse-elasticity-pinn": {
-    title: "Direct Hybrid Collocation PINNs for Inverse Elasticity in Additive Manufacturing",
-    slug: "inverse-elasticity-pinn",
-    venue: "Department of Mechanical Engineering, IIT Bombay | ME218",
-    date: "2026-04-15",
-    ssrn_id: "",
-    url_ssrn: "",
-    url_pdf: "",
-    orcid: "0009-0001-7236-8213",
-    author_ssrn: "",
-    tags: "Physics-Informed Neural Networks, Cauchy Momentum PDE, Inverse Problems, Sobol Collocation, Additive Manufacturing",
-    summary: "Reconstructing heterogeneous Young's modulus fields across 3D printed lattice specimens using Physics-Informed Neural Networks constrained by 2D Cauchy Momentum PDEs and sparse DIC anchors.",
-    content: `### Abstract
-Non-destructive evaluation of spatially varying elasticity fields in additively manufactured lattices presents significant mathematical challenges due to ill-posed inverse boundary value problems. We propose a Direct Hybrid Collocation Physics-Informed Neural Network (PINN) that embeds governing 2D Cauchy momentum balance equations into a composite 7-objective loss. By coupling 8 Digital Image Correlation (DIC) surface anchor measurements with over 10,000 Sobol low-discrepancy interior collocation points, our framework successfully reconstructs displacement, stress, strain, and Young's modulus fields without requiring internal destructive testing.`
-  }
-};
+const PUBLICATIONS_DATA = {{ $pages.publications | jsonify | safeJS }};
 
 function populatePublicationsDropdown() {
   const sel = document.getElementById("pub-selector");
@@ -2370,58 +2159,33 @@ function deleteCurrentPublication() {
 }
 
 // TAB 6: EXPERIENCES MANAGEMENT
+const EXPERIENCE_DATA = {{ $pages.experience | jsonify | safeJS }};
 function handleSelectExp(role) {
   if (role === "__new__") {
     loadNewExpTemplate();
     return;
   }
-  if (role === "worldquant") {
-    document.getElementById("e-title").value = "Quantitative Alpha Research Consultant (Master Consultant)";
-    document.getElementById("e-org").value = "WorldQuant BRAIN";
-    document.getElementById("e-loc").value = "Remote";
-    document.getElementById("e-date").value = "2025-02-01";
-    document.getElementById("e-date-end").value = "present";
-    document.getElementById("e-tags").value = "Quantitative Alpha Research, Information Ratio 2.39, 320+ Alphas, Global IQC'25 Finalist, Orthogonal Signals, LLM Signal Pipelines";
-    document.getElementById("e-summary").value = "Selected as 1 of 12 global consultants to attend the Global IQC'25 Finals in Singapore. Master Consultant (Q3'25) with an after-cost out-sample IR of 2.39 across 320+ submitted alphas with self-correlation <= 0.25.";
-    document.getElementById("e-content").value = `Selected as **1 of the 12 WQBRAIN Research Consultants** (Rising Stars cohort) globally to attend the **Global IQC'25 Finals in Singapore**.
-
-### Research & Engineering Experience
-* **Master Consultant (Q3'25):** Achieved Master Consultant status via a portfolio of orthogonal signals yielding an after-cost out-sample Information Ratio (**IR**) of **2.39**.
-* **320+ Submitted Alphas:** Maintained an average self-correlation of **0.25** with out-sample fitness scores up to **6.47**.
-* **Composite Strategy Architecture:** Engineered **90+ composite alpha strategies** by selecting, filtering & combining orthogonal quantitative signals.
-* **Automated Research Pipeline:** Automated alpha factor research via an LLM-driven iterative refinement pipeline for large-scale systematic signal generation.`;
-  } else if (role === "sedrica") {
-    document.getElementById("e-title").value = "Controls & State Estimation Engineer • Team Manager";
-    document.getElementById("e-org").value = "SeDriCa (UMIC) • IIT Bombay";
-    document.getElementById("e-loc").value = "IIT Bombay, Mumbai, India";
-    document.getElementById("e-date").value = "2025-09-01";
-    document.getElementById("e-date-end").value = "present";
-    document.getElementById("e-tags").value = "Autonomous Controls, HyperMPC @ 100 Hz, Joint EKF, RTK GNSS, LibTorch-Acados, Team Management, Budget Management";
-    document.getElementById("e-summary").value = "Developing India's first Level 5 autonomous car in a 30+ member engineering team under Prof. Archak Mittal. Engineering 100 Hz HyperMPC on LibTorch-Acados, Joint EKF state estimation with RTK GNSS, and managing an annual operating budget of INR 4+ Million.";
-    document.getElementById("e-content").value = `Cross-functional team of 30+ students under the guidance of **Prof. Archak Mittal**, developing India's first Level 5 self-driving car, customized for Indian roads.
-
-### Research & Engineering Experience (Controls & State Estimation)
-* **F1TENTH Autonomous Racing:** Engineering a \`LibTorch\`-\`Acados\` C++ runtime to deploy learned-dynamics **HyperMPC at a 100 Hz** control loop on a 1/10-scale racecar.
-* **Adaptive Parameter Learning:** Developing a GRU-based Hyper-Param network with B-spline control encoding to learn horizon-varying tire and kinematic model parameters.
-* **Autonomous Golf Cart Localization:** Building an autonomous localization stack for reliable outdoor navigation using high-precision **RTK GNSS**.
-* **Joint Sensor Fusion (EKF):** Developing a Joint Extended Kalman Filter fusing RTK GNSS & IMU measurements to estimate vehicle 6-DOF pose, linear velocity & heading in real time.
-
-### Positions of Responsibility (Team Manager)
-* **Budget & Resource Management:** Responsible for effectively managing an annual operating budget of **INR 4+ Million**, allocating resources for optimal outcomes across sensors, compute, and hardware.
-* **Team Leadership & Recruitment:** Coordinating communication between Technical Core & Non-Technical teams; spearheaded a 2-month recruitment drive for 100+ aspirants.`;
-  }
+  const e = EXPERIENCE_DATA[role];
+  if (!e) return;
+  document.getElementById("e-title").value = e.title;
+  document.getElementById("e-org").value = e.org;
+  document.getElementById("e-loc").value = e.loc;
+  document.getElementById("e-date").value = e.date;
+  document.getElementById("e-date-end").value = e.date_end;
+  document.getElementById("e-tags").value = e.tags;
+  document.getElementById("e-summary").value = e.summary;
+  document.getElementById("e-content").value = e.content;
 }
 
 function loadNewExpTemplate() {
-  document.getElementById("e-title").value = "Quantitative Analyst / Engineer";
+  document.getElementById("e-title").value = "Role";
   document.getElementById("e-org").value = "Organization Name";
   document.getElementById("e-loc").value = "City, Country or Remote";
   document.getElementById("e-date").value = new Date().toISOString().split("T")[0];
   document.getElementById("e-date-end").value = "present";
-  document.getElementById("e-tags").value = "Quantitative Research, Machine Learning, Systems";
+  document.getElementById("e-tags").value = "Python, C++";
   document.getElementById("e-summary").value = "Overview of responsibilities and key achievements.";
-  document.getElementById("e-content").value = `* Key achievement 1 with verified quantitative metrics.
-* Algorithmic or systems contributions.`;
+  document.getElementById("e-content").value = `* What you did, and what it achieved.`;
 }
 
 function deployExperience() {

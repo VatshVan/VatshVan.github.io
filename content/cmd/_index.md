@@ -1,5 +1,7 @@
 ---
-title: "Secure Terminal Sandbox"
+title: "Terminal"
 type: "cmd"
-description: "Hardened, sandboxed command-line interface with isolated runtime and jailed filesystem."
+description: "A simulated terminal for browsing this site."
+sitemap:
+  disable: true
 ---

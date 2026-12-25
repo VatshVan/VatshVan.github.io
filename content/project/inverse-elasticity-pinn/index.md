@@ -1,25 +1,22 @@
 ---
-title: "Inverse Elasticity Physics-Informed Neural Network (PINN)"
-organization: "ME218 Course Project | Guide: Prof. Sripriya Ramamoorthy, IIT Bombay"
+title: "Stiffness Maps from Sparse Measurements"
+organization: "ME218 course project, guided by Prof. Sripriya Ramamoorthy, IIT Bombay"
 date: 2026-03-01
 date_end: 2026-04-30
 draft: false
-summary: "Direct Hybrid Collocation PINN estimating Young's modulus fields across 3 Additive Manufacturing lattice specimens. Unified 8 DIC anchors with 10,000+ Sobol points enforcing 2D Cauchy Momentum PDEs."
+summary: "A physics-informed neural network that maps how stiff a 3D-printed part is at every point, from only 8 camera measurements."
 tags:
-  - "Machine Learning"
-  - "Physics-Informed Neural Networks"
-  - "Cauchy Momentum PDE"
-  - "Inverse Problems"
-  - "Sobol Collocation"
-  - "Continuum Mechanics"
+  - "Machine learning"
+  - "Physics-informed neural networks"
+  - "Solid mechanics"
 ---
 
-Formulated and implemented a physics-informed deep learning architecture to solve the ill-posed inverse elasticity problem of reconstructing spatially varying material properties from sparse experimental surface measurements.
+You can't see how stiff a 3D-printed part is on the inside. This network infers it from a few camera measurements plus the laws of physics.
 
-### Methodology & Mathematical Framework
-* **Direct Hybrid Collocation Architecture**: Designed a deep neural network that represents displacement (\(u, v\)), stress (\(\sigma_{xx}, \sigma_{yy}, \sigma_{xy}\)), strain (\(\varepsilon\)), and the spatially distributed Young's modulus field (\(E(x,y)\)) across 3 distinct Additively Manufactured (AM) lattice specimens.
-* **PDE-Constrained Multi-Objective Optimization**:
-  - Embedded the governing **2D Cauchy Momentum balance equations** (\(\nabla \cdot \boldsymbol{\sigma} + \mathbf{b} = \mathbf{0}\)) directly into the neural network loss function using automatic differentiation.
-  - Formulated a **7-objective composite loss** balancing boundary conditions, constitutive Hookean stress-strain relationships, and PDE residual compliance.
-* **Sparse Anchor Fusion & Sampling**: Unified **8 Digital Image Correlation (DIC)** experimental anchor measurement zones with **10,000+ Sobol low-discrepancy collocation points** distributed across the domain interior to guide convergence without requiring destructive interior slicing.
-* **Results**: Successfully reconstructed continuous modulus degradation gradients and identified local defect concentrations in 3D-printed meta-materials with high spatial fidelity.
+### What I built
+
+* **Model:** a physics-informed neural network (PINN) that maps the stiffness (Young's modulus) of 3 printed lattices.
+* **Data and physics:** 8 camera-measured points (digital image correlation) combined with more than 10,000 sample points that enforce the equations of solid mechanics.
+* **Training:** 7 objectives balanced at once to rebuild full displacement, stress, strain and stiffness maps.
+
+[Project page](https://vatshvan.github.io/Inverse-Elasticity-PINN/) and [code on GitHub](https://github.com/VatshVan/Inverse-Elasticity-PINN)

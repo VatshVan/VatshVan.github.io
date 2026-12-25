@@ -1,0 +1,8 @@
+{{- $start := .Date -}}{{- $end := .Params.date_end -}}
+{{- if not $end -}}{{ $start.Format "January 2006" }}
+{{- else if eq (string $end) "present" -}}{{ $start.Format "Jan 2006" }} to present
+{{- else -}}{{- $e := time $end -}}
+  {{- if eq ($e.Format "2006-01") ($start.Format "2006-01") -}}{{ $start.Format "Jan 2006" }}
+  {{- else if eq $e.Year $start.Year -}}{{ $start.Format "Jan" }} to {{ $e.Format "Jan 2006" }}
+  {{- else -}}{{ $start.Format "Jan 2006" }} to {{ $e.Format "Jan 2006" }}{{- end -}}
+{{- end -}}

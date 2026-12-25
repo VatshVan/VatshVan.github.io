@@ -1,0 +1,26 @@
+{{/* What the terminal can show, built from the site's own content files. */}}
+{{- $sc := site.Data.site_content -}}
+{{- $dirs := newScratch -}}
+{{- range $dir, $section := dict "projects" "/project" "experience" "/experience" "publications" "/publications" -}}
+  {{- $files := slice -}}
+  {{- $pages := (site.GetPage $section).RegularPages.ByDate.Reverse -}}{{- if eq $dir "projects" -}}{{- $pages = partial "projects.html" $section -}}{{- end -}}
+  {{- range $pages -}}
+    {{- $text := .RawContent | replaceRE `!\[[^\]]*\]\([^\n]*\)\n+` "" -}}
+    {{- $files = $files | append (dict "name" (path.Base .File.Dir) "title" .Title "where" (.Params.organization | default .Params.publication)
+        "when" (trim (partial "dates.html" .) " \n") "summary" .Params.summary "text" (trim $text " \n") "url" .RelPermalink "tags" .Params.tags) -}}
+  {{- end -}}
+  {{- $dirs.Set $dir $files -}}
+{{- end -}}
+{{- return dict
+  "name" $sc.hero.heading "role" $sc.hero.eyebrow "about" ($sc.hero.lede | plainify | htmlUnescape)
+  "dirs" $dirs.Values "skills" $sc.competencies "awards" $sc.honors "education" $sc.education
+  "metrics" site.Data.metrics.items "activities" (trim (site.GetPage "/resume").RawContent " \n")
+  "links" (slice
+    (dict "name" "email" "url" "mailto:24b2259@iitb.ac.in" "text" "24b2259@iitb.ac.in")
+    (dict "name" "github" "url" "https://github.com/VatshVan" "text" "github.com/VatshVan")
+    (dict "name" "linkedin" "url" "https://www.linkedin.com/in/vatsh-van-iit-bombay/" "text" "linkedin.com/in/vatsh-van-iit-bombay")
+    (dict "name" "ssrn" "url" "https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=10485196" "text" "SSRN author page")
+    (dict "name" "orcid" "url" "https://orcid.org/0009-0001-7236-8213" "text" "0009-0001-7236-8213")
+    (dict "name" "resume" "url" ("Vatsh_Van_Resume.pdf" | relURL) "text" "Resume PDF")
+    (dict "name" "site" "url" ("/" | relURL) "text" "Main site"))
+-}}

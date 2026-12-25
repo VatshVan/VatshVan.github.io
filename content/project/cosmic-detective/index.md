@@ -1,27 +1,22 @@
 ---
-title: "The Cosmic Detective: Multi-Agent AI for Sky Exploration"
-organization: "Krittika Summer Projects, Krittika Astronomy Club | IIT Bombay"
+title: "The Cosmic Detective"
+organization: "Krittika Summer Projects, Krittika Astronomy Club, IIT Bombay"
 date: 2026-05-01
+date_end: 2026-07-31
 draft: false
-summary: "Multi-agent AI system for autonomous astronomical exploration and hypothesis generation. Built Gemini-driven literature benchmark, Neo4j knowledge graph with 95% similarity de-duplication, and Swift FITS pipeline."
+summary: "A team of AI agents that explores sky data and proposes scientific hypotheses, built with six other students."
 tags:
-  - "Multi-Agent AI"
-  - "LLM Orchestration"
-  - "Neo4j Knowledge Graph"
-  - "Astrophysics Data"
-  - "Swift FITS Pipeline"
-  - "Gemini API"
+  - "AI & software"
+  - "AI agents"
+  - "Gemini"
+  - "Neo4j"
+  - "NASA Swift data"
 ---
 
-Developed a collaborative multi-agent artificial intelligence framework within a 7-member research team for autonomous sky survey data exploration, transient detection, and astrophysical hypothesis generation.
+Space telescopes collect more data than people can read. We built a multi-agent AI system, as a team of seven, that explores sky data and proposes hypotheses worth checking.
 
-### System Architecture & Pipeline Highlights
-* **Multi-Agent Cognitive Architecture**:
-  - Implemented specialized autonomous agents assigned distinct observational roles (Survey Ingestion Agent, Anomaly Verification Agent, Literature Cross-Referencing Agent, Hypothesis Synthesis Agent).
-  - Orchestrated fault-tolerant LLM tool-use routines utilizing **Google Gemini** coupled with live academic literature search and citation cross-verification.
-* **Semantic Knowledge Graph (Neo4j)**:
-  - Constructed a graph database in **Neo4j** linking observed sky coordinates, spectral profiles, and historical astronomical catalogs.
-  - Deployed transformer-based embedding models with a **95% semantic similarity threshold** for automatic claim and observation de-duplication across hundreds of published papers.
-* **High-Throughput Swift FITS Pipeline**:
-  - Engineered an optimized pipeline in Swift to stream and process heavy **Flexible Image Transport System (FITS)** observation files from space and ground-based telescopes.
-  - Extracted temporal, spectral, and photometric flux features at scale to feed downstream anomaly detection models.
+### What I built
+
+* **Benchmark:** tests how well AI models reason about science, linking Gemini to research papers through crash-safe pipelines.
+* **Knowledge graph:** a Neo4j graph of research claims that merges duplicates using AI text matching at 95% similarity.
+* **Data pipeline:** extracts brightness, energy and timing features from NASA Swift satellite data (FITS files).

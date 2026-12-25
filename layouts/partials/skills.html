@@ -1,0 +1,5 @@
+<dl class="skills">
+  {{ range site.Data.site_content.competencies }}
+  <div><dt>{{ .title }}</dt><dd>{{ delimit .skills ", " }}</dd></div>
+  {{ end }}
+</dl>

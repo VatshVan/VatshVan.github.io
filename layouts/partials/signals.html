@@ -1,0 +1,15 @@
+{{/* Interactive blend of simulated trading signals. */}}
+<div class="signals">
+  <canvas id="signals" role="img" aria-label="Many noisy simulated profit curves in colour, and one smoother white curve made by blending them, with daily profit and loss below"></canvas>
+  <div class="signals-side">
+    <p class="signals-ir"><span id="sig-ir">0.75</span> risk-adjusted return of the blend</p>
+    <div id="sig-controls" hidden>
+      <label for="sig-count">Signals blended <output id="sig-count-out" for="sig-count">24</output></label>
+      <input type="range" id="sig-count" min="1" max="90" value="24">
+      <label for="sig-overlap">Overlap between them <output id="sig-overlap-out" for="sig-overlap">0.25</output></label>
+      <input type="range" id="sig-overlap" min="0" max="90" value="25">
+      <button type="button" class="button" id="sig-toggle">Pause</button>
+    </div>
+    <p class="where">Simulated data. Each coloured curve is one weak signal, worth 0.75 on its own. White is the blend at the same risk, with its daily profit and loss below.</p>
+  </div>
+</div>

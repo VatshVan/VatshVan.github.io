@@ -1,0 +1,18 @@
+{{/* Editable content for the admin console, read from the same files the site is built from. */}}
+{{- $out := newScratch -}}
+{{- range $key, $section := dict "projects" "/project" "publications" "/publications" "experience" "/experience" -}}
+  {{- $items := dict -}}
+  {{- with site.GetPage $section -}}{{- range .RegularPages.ByDate.Reverse -}}
+    {{- $slug := path.Base .File.Dir -}}
+    {{- $end := "" -}}
+    {{- with .Params.date_end -}}{{- if eq (string .) "present" -}}{{- $end = "present" -}}{{- else -}}{{- $end = (time .).Format "2006-01-02" -}}{{- end -}}{{- end -}}
+    {{- $item := dict "title" .Title "slug" $slug "org" (.Params.organization | default "") "venue" (.Params.publication | default "")
+        "loc" (.Params.location | default "") "date" (.Date.Format "2006-01-02") "date_end" $end
+        "ssrn_id" (.Params.ssrn_id | default "") "url_ssrn" (.Params.url_ssrn | default "") "url_pdf" (.Params.url_pdf | default "")
+        "orcid" (.Params.orcid | default "") "author_ssrn" (.Params.author_ssrn | default "")
+        "tags" (delimit .Params.tags ", ") "summary" .Params.summary "content" (trim .RawContent " \n") -}}
+    {{- $items = merge $items (dict $slug $item) -}}
+  {{- end -}}{{- end -}}
+  {{- $out.Set $key $items -}}
+{{- end -}}
+{{- return $out.Values -}}
