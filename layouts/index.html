@@ -5,7 +5,7 @@
 <section class="hero">
   {{ with $sedrica }}{{ with .Resources.Get "controls.jpg" }}
   {{ $a := .Resize "900x webp q80" }}{{ $b := .Resize "1400x webp q80" }}
-  <div class="hero-image"><img src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 900w, {{ $b.RelPermalink }} 1400w" sizes="(max-width: 760px) 100vw, 58vw" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high" alt="Our self-driving buggy on a road drawn from LiDAR points, with the paths it considers fanning out ahead and boxes around people and vehicles"></div>
+  <div class="hero-image"><img src="{{ $b.RelPermalink }}" srcset="{{ $a.RelPermalink }} 900w, {{ $b.RelPermalink }} 1400w" sizes="(max-width: 1000px) 100vw, 62vw" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high" alt="Our self-driving buggy on a road drawn from LiDAR points, with the paths it considers fanning out ahead and boxes around people and vehicles"></div>
   {{ end }}{{ end }}
   <div class="wrap hero-inner">
     <h1>{{ $hero.heading }}</h1>
